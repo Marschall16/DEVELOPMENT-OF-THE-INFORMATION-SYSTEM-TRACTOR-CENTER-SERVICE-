@@ -1,0 +1,14 @@
+{% load static %}<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Трактороцентр Сервис{% endblock %}</title><link rel="stylesheet" href="{% static 'app.css' %}"></head>
+<body><div class="workspace"><header class="mast"><div class="mast-inner">
+<a class="wordmark" href="/" aria-label="Трактороцентр — главная"><img src="{% static 'voltrak-logo.png' %}" width="164" height="36" alt="Трактороцентр"></a>
+{% if user.is_authenticated %}<nav class="main-nav" aria-label="Разделы">
+<a href="/" {% if request.path == '/' %}aria-current="page"{% endif %}>Обзор службы</a>
+<a href="/tickets/" {% if '/tickets/' in request.path %}aria-current="page"{% endif %}>Заявки и ремонт</a>
+{% if can_dispatch %}<a href="/customers/" {% if '/customers/' in request.path %}aria-current="page"{% endif %}>Клиенты</a><a href="/equipment/" {% if '/equipment/' in request.path %}aria-current="page"{% endif %}>Техника</a><a href="/reports/" {% if '/reports/' in request.path %}aria-current="page"{% endif %}>Отчёты</a>{% endif %}
+{% if can_privacy %}<a href="/privacy/">Персональные данные</a><a href="/audit/">Журнал действий</a>{% endif %}</nav>
+<div class="account"><a href="/password/">{{ user.username }}</a><form action="/logout/" method="post">{% csrf_token %}<button class="link">Выйти</button></form></div>
+{% else %}<span class="region">Сервисная служба · Вологда</span>{% endif %}</div></header>
+<main>{% for message in messages %}<div role="status" class="notice {{ message.tags }}">{{ message }}</div>{% endfor %}{% block content %}{% endblock %}</main>
+<footer><span>Трактороцентр · Сервисная служба</span><a href="/policy/">Обработка данных</a></footer></div></body></html>

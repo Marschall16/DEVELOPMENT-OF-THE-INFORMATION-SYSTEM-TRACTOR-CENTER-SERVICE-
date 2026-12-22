@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% load static %}{% block content %}
+<div class="login-layout"><section class="login-intro"><img src="{% static 'service-vehicle.jpg' %}" alt="Автомобиль выездной сервисной службы у трактора"><div><h1>Сервисная служба</h1><p>Обслуживание и ремонт техники</p></div></section>
+<section class="card login-card"><h2>Вход в систему</h2><p class="muted">Используйте учётную запись сотрудника.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button type="submit">Войти в рабочее пространство →</button></form><p class="muted small">После 30 минут бездействия потребуется повторный вход.</p></section></div>{% endblock %}
